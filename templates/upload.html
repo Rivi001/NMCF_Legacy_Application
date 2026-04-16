@@ -1,0 +1,645 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Academy Application Form</title>
+    <link rel="icon" type="image/x-icon" href="https://www.nelsonmandelachildrensfund.com/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="https://www.nelsonmandelachildrensfund.com/favicon.ico">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy:    #0a1f3c;
+            --navy-mid:#102a50;
+            --gold:    #c9982a;
+            --gold-lt: #e8b84b;
+            --gold-pale:#fdf3dc;
+            --white:   #ffffff;
+            --off-white:#f5f7fa;
+            --text:    #1a2535;
+            --muted:   #5a6a80;
+            --border:  #d0d8e4;
+            --green:   #1a6b3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ── Header banner ── */
+        .site-header {
+            background: var(--navy);
+            padding: 0;
+        }
+        .header-top {
+            background: var(--gold);
+            padding: 0.3rem 2rem;
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--navy);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .header-main {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            padding: 1.25rem 2.5rem;
+            border-bottom: 3px solid var(--gold);
+        }
+        .header-logo-mark {
+            height: 60px;
+            width: auto;
+            flex-shrink: 0;
+            display: block;
+        }
+        .header-logo-mark img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+        .header-text h1 {
+            color: var(--white);
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .header-text p {
+            color: var(--gold-lt);
+            font-size: 0.82rem;
+            margin-top: 0.15rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        /* ── Hero band ── */
+        .hero-band {
+            background: linear-gradient(135deg, var(--navy-mid) 0%, var(--green) 100%);
+            padding: 2.5rem 2.5rem 2rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-band::before {
+            content: '';
+            position: absolute;
+            right: -60px; top: -60px;
+            width: 220px; height: 220px;
+            border-radius: 50%;
+            background: rgba(201,152,42,0.12);
+        }
+        .hero-band h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.4rem;
+        }
+        .hero-band p {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            max-width: 620px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--gold);
+            color: var(--navy);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* ── Main container ── */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem 1rem 3rem;
+        }
+
+        /* ── Eligibility card ── */
+        .eligibility-card {
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 10px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .eligibility-card::after {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 5px;
+            background: var(--gold);
+            border-radius: 10px 0 0 10px;
+        }
+        .eligibility-card h3 {
+            color: var(--gold-lt);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .eligibility-card p {
+            color: rgba(255,255,255,0.85);
+            font-size: 0.93rem;
+            margin-bottom: 1rem;
+        }
+        .eligibility-card ul {
+            margin-left: 1.25rem;
+            color: rgba(255,255,255,0.85);
+            font-size: 0.9rem;
+        }
+        .eligibility-card li {
+            margin-bottom: 0.45rem;
+        }
+        .eligibility-card li::marker {
+            color: var(--gold);
+        }
+
+        /* ── Deadline box ── */
+        .deadline {
+            background: var(--gold-pale);
+            border-left: 4px solid var(--gold);
+            padding: 0.9rem 1.2rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 1.25rem;
+            font-size: 0.9rem;
+            color: #6b4a00;
+            font-weight: 600;
+        }
+
+        /* ── Form sections ── */
+        .form-card {
+            background: var(--white);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+        }
+        .section-header {
+            background: var(--navy);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+        .section-pill {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 0.18rem 0.65rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .section-title {
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .section-body {
+            padding: 1.5rem;
+        }
+
+        /* ── Form elements ── */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group:last-child { margin-bottom: 0; }
+
+        label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--navy);
+            letter-spacing: 0.01em;
+        }
+        .required { color: #c0392b; }
+
+        input[type="text"], input[type="email"], input[type="tel"],
+        input[type="date"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1.5px solid var(--border);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text);
+            background: var(--white);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,152,42,0.15);
+        }
+        textarea { resize: vertical; min-height: 110px; }
+
+        input[type="file"] {
+            padding: 0.5rem 0.75rem;
+            border: 2px dashed var(--border);
+            border-radius: 6px;
+            background: var(--off-white);
+            cursor: pointer;
+            font-size: 0.88rem;
+            width: 100%;
+        }
+        input[type="file"]:hover { border-color: var(--gold); }
+        .file-info { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+        .helper-text { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+
+        /* ── Checkboxes ── */
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 0.75rem;
+            transition: border-color 0.2s;
+        }
+        .checkbox-wrapper:hover { border-color: var(--gold); }
+        input[type="checkbox"] {
+            width: 18px; height: 18px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+            accent-color: var(--navy);
+        }
+        .checkbox-label { margin: 0; font-weight: normal; line-height: 1.5; font-size: 0.92rem; color: var(--text); }
+
+        /* ── Notice / consent blocks ── */
+        .guardian-notice {
+            background: #e8f0fb;
+            border-left: 4px solid var(--navy-mid);
+            padding: 0.85rem 1.1rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 1.25rem;
+            font-size: 0.92rem;
+            color: var(--navy);
+        }
+        .consent-block {
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.88rem;
+            color: #374151;
+            line-height: 1.75;
+        }
+        .consent-block p { margin-bottom: 0.85rem; }
+        .consent-block p:last-child { margin-bottom: 0; }
+        .consent-block strong { color: var(--navy); }
+        .consent-block a { color: var(--green); }
+
+        /* ── Submit button ── */
+        .submit-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            background: var(--gold);
+            color: var(--navy);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+        .submit-btn:hover { background: var(--gold-lt); }
+        .submit-btn:active { transform: scale(0.99); }
+
+        /* ── Footer ── */
+        .form-footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--navy);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.8rem;
+            margin-top: 2rem;
+        }
+        .form-footer a { color: var(--gold-lt); }
+    </style>
+</head>
+<body>
+
+    <!-- Site header -->
+    <div class="site-header">
+        <div class="header-top">Youth Leadership Programme &nbsp;|&nbsp; Applications Open — Deadline 13 June 2026</div>
+        <div class="header-main">
+            <a href="https://nmcf.pythonanywhere.com">
+                <img class="header-logo-mark" src="https://www.nelsonmandelachildrensfund.com/wp-content/uploads/2023/11/NMCF-FOUNDER-NMCH-LOGO-White.png" alt="The Nelson Mandela Children's Fund">
+            </a>
+            <div class="header-text">
+                <h1>Nelson Mandela Children's Fund</h1>
+                <p>Legacy Academy — Application Portal</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero band -->
+    <div class="hero-band">
+        <div class="hero-badge">★ Legacy Academy 2026</div>
+        <h2>Youth Leadership Programme Application</h2>
+        <p>Empowering young South Africans to lead change in their communities. Complete all sections below to submit your application.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Section 1: About & Eligibility -->
+        <div class="eligibility-card">
+            <h3>Section 1 of 8 — Welcome &amp; Eligibility</h3>
+            <p><strong>Thank you for your interest in the Nelson Mandela Children's Fund family!</strong> The Legacy Academy equips young people with the skills to influence the political, economic and social context of South Africa.</p>
+            <p>All prospective participants will need to show an interest in children's issues, as well as a passion for bringing about social change. Furthermore, the following requirements must be met before applying:</p>
+            <ul>
+                <li>Must be in Grade 9–11</li>
+                <li>Must be residing in Gauteng</li>
+                <li>Must be South African. International candidates will be considered only if valid legal documentation is provided</li>
+                <li>Must commit to attending and participating in all sessions over approximately eight months</li>
+                <li>Must have some experience in a leadership role, be it at school, community, church, etc.</li>
+                <li>Must have excellent time management skills as attendance is compulsory and participants will be encouraged to do further reading/research beyond the workshop sessions</li>
+            </ul>
+            <div class="deadline">
+                📅 APPLICATION DEADLINE: 13 June 2026 &nbsp;—&nbsp;
+                <em style="font-weight:400;">If you have not heard from us 3 weeks after the closing date, please consider your application unsuccessful.</em>
+            </div>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- Section 2: Personal Details -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">2 / 8</span>
+                    <span class="section-title">Personal Details</span>
+                </div>
+                <div class="section-body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname">First Name <span class="required">*</span></label>
+                            <input type="text" id="firstname" name="firstname" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="surname">Surname <span class="required">*</span></label>
+                            <input type="text" id="surname" name="surname" value="" required="">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gender">Gender Identity <span class="required">*</span></label>
+                            <select id="gender" name="gender" required="">
+                                <option value="">Select gender identity</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Non-Binary">Non-Binary</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age <span class="required">*</span></label>
+                            <input type="number" id="age" name="age" min="13" max="17" value="" required="">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="cellno">Cell Number <span class="required">*</span></label>
+                            <input type="tel" id="cellno" name="cellno" placeholder="0821234567" minlength="10" maxlength="10" value="" required="">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="area">Area / Region (Gauteng) <span class="required">*</span></label>
+                            <input type="text" id="area" name="area" placeholder="e.g., Soweto – Dobsonville" value="" required="">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="idcopy">Certified Copy of Birth Certificate / ID <span class="required">*</span></label>
+                        <input type="file" id="idcopy" name="idcopy" accept=".pdf,.jpg,.jpeg,.png,.docx" required="">
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: School Details -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">3 / 8</span>
+                    <span class="section-title">School Details</span>
+                </div>
+                <div class="section-body">
+                    <div class="form-group">
+                        <label for="schooltype">Type of Educational Institution <span class="required">*</span></label>
+                        <select id="schooltype" name="schooltype" required="">
+                            <option value="">Select type</option>
+                            <option value="Public School">Public School</option>
+                            <option value="Private School">Private School</option>
+                            <option value="Home School">Home School</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schoolname">School / Institution Name <span class="required">*</span></label>
+                            <input type="text" id="schoolname" name="schoolname" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">Current Grade <span class="required">*</span></label>
+                            <select id="grade" name="grade" required="">
+                                <option value="">Select grade</option>
+                                <option value="9">Grade 9</option>
+                                <option value="10">Grade 10</option>
+                                <option value="11">Grade 11</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="academicrecord">Current Academic Report <span class="required">*</span></label>
+                        <input type="file" id="academicrecord" name="academicrecord" accept=".pdf,.jpg,.jpeg,.png,.docx" required="">
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="leadershiproles">Current / Previous Leadership Roles <span class="required">*</span></label>
+                        <textarea id="leadershiproles" name="leadershiproles" placeholder="Describe any leadership roles you currently hold or previously held..." required=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="leadershipqualities">Why You? Leadership Qualities <span class="required">*</span></label>
+                        <textarea id="leadershipqualities" name="leadershipqualities" placeholder="Share why you were chosen and what leadership qualities you possess..." required=""></textarea>
+                        <div class="helper-text">Approximately 200 words</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Volunteer Experience -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">4 / 8</span>
+                    <span class="section-title">Volunteer Experience</span>
+                </div>
+                <div class="section-body">
+                    <div class="form-group">
+                        <label>Community Work Experience <span class="required">*</span></label>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="communitywork_yes" name="communitywork" value="Yes">
+                            <label for="communitywork_yes" class="checkbox-label">Yes, I have been involved in community work</label>
+                        </div>
+                        <div class="checkbox-wrapper">
+                            <input type="checkbox" id="communitywork_no" name="communitywork" value="No">
+                            <label for="communitywork_no" class="checkbox-label">No, I have not been involved</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteeractivities">Describe Your Volunteering Activities <span class="required">*</span></label>
+                        <textarea id="volunteeractivities" name="volunteeractivities" placeholder="Describe your volunteering activities..." required=""></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="volunteerskills">Lessons Learned &amp; Skills Gained <span class="required">*</span></label>
+                        <textarea id="volunteerskills" name="volunteerskills" placeholder="Describe lessons learned and skills gained that make you ideal for the Legacy Academy..." required=""></textarea>
+                        <div class="helper-text">Approximately 250 words</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Reference Letter -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">6 / 8</span>
+                    <span class="section-title">Reference Letter</span>
+                </div>
+                <div class="section-body">
+                    <p style="font-size:0.92rem;color:var(--muted);margin-bottom:1.1rem;">From a teacher, mentor, or community leader.</p>
+                    <div class="form-group">
+                        <label for="reflet">Reference Letter <span class="required">*</span></label>
+                        <input type="file" id="reflet" name="reflet" accept=".pdf,.jpg,.jpeg,.png,.docx" required="">
+                        <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 7: Parent/Guardian Consent -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">7 / 8</span>
+                    <span class="section-title">Parent / Guardian Consent</span>
+                </div>
+                <div class="section-body">
+                    <div class="guardian-notice">
+                        Please provide the contact details of your parent or legal guardian. Kindly note that all programme-related communication will be directed through your parent or legal guardian.
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gname">Parent / Guardian Name <span class="required">*</span></label>
+                            <input type="text" id="gname" name="gname" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="reltoapplicant">Relationship <span class="required">*</span></label>
+                            <select id="reltoapplicant" name="reltoapplicant" required="">
+                                <option value="">Select</option>
+                                <option value="Parent">Parent</option>
+                                <option value="Legal Guardian">Legal Guardian</option>
+                                <option value="Grandparent">Grandparent</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="gcellno">Cell Number <span class="required">*</span></label>
+                            <input type="tel" id="gcellno" name="gcellno" minlength="10" maxlength="10" value="" placeholder="0821234567" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="gemail">Email <span class="required">*</span></label>
+                            <input type="email" id="gemail" name="gemail" value="" required="">
+                        </div>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="consent" name="consent" required="">
+                        <label for="consent" class="checkbox-label">I consent to my child/ward applying for the Legacy Academy <span class="required">*</span></label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="commitment" name="commitment" required="">
+                        <label for="commitment" class="checkbox-label">I commit to ensuring my child/ward attends all workshops <span class="required">*</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 8: Photography & Videography Consent -->
+            <div class="form-card">
+                <div class="section-header">
+                    <span class="section-pill">8 / 8</span>
+                    <span class="section-title">Photography &amp; Videography Consent — Photographs, Videos and Recordings</span>
+                </div>
+                <div class="section-body">
+                    <div class="consent-block">
+                        <p>I hereby grant permission to Nelson Mandela Children's Fund and its representatives to photograph and video me and otherwise capture my image, voice, and name during Legacy Academy related activities and events.</p>
+                        <p><strong>Event-Level Opt-Out:</strong> A parent/guardian may opt out for any specific Legacy Academy session by emailing the Legacy Academy team at <a href="mailto:Yls@nmcf.co.za">Yls@nmcf.co.za</a> at least 24 hours before the session. If opted out, the Minor will keep camera off and may use first name only.</p>
+                        <p>I further grant to the Nelson Mandela Children's Fund and its representatives the right to reproduce, use, exhibit, display, broadcast, distribute and create derivative works of these images and recordings and the Minor's name in any media now known or later developed for administrative, educational, research, and Legacy Academy programme related dissemination by the Nelson Mandela Children's Fund and its project partners. To the extent moral rights may exist in my contribution, I waive those rights to the extent permitted by law. I acknowledge that the Fund owns all rights to the images and recordings. I understand the materials and limited personal information (image/voice/name) may be stored or processed outside my country of residence and hosted on third-party platforms.</p>
+                        <p>A parent/guardian may revoke this consent for future recordings/uses at any time by written notice to the Fund. Revocation is prospective only and does not require removal or cessation of materials already produced, published, or reasonably committed for publication prior to revocation.</p>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="consent_guardian_name">Parent / Guardian Name <span class="required">*</span></label>
+                            <input type="text" id="consent_guardian_name" name="consent_guardian_name" value="" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="consent_email">Email <span class="required">*</span></label>
+                            <input type="email" id="consent_email" name="consent_email" value="" required="">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="consent_phone">Phone <span class="required">*</span></label>
+                            <input type="tel" id="consent_phone" name="consent_phone" placeholder="0821234567" minlength="10" maxlength="10" value="" required="">
+                        </div>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="photvidaprov" name="photvidaprov" required="">
+                        <label for="photvidaprov" class="checkbox-label">I consent to photography and videography as described above <span class="required">*</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Application →</button>
+
+        </form>
+    </div>
+
+    <div class="form-footer">
+        © Nelson Mandela Children's Fund &nbsp;|&nbsp;
+        <a href="https://www.nelsonmandelachildrensfund.com" target="_blank">nelsonmandelachildrensfund.com</a>
+        &nbsp;|&nbsp; Queries: <a href="mailto:Yls@nmcf.co.za">Yls@nmcf.co.za</a>
+    </div>
+
+</body></html>

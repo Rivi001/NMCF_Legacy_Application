@@ -1,0 +1,4 @@
+Flask
+Office365-REST-Python-Client
+python-dotenv
+requests

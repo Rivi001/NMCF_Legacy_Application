@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Academy Application Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1f2937;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 3px solid #1e3a8a;
+            padding-bottom: 2rem;
+        }
+
+        .form-header h1 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: #1e3a8a;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #1e3a8a;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .intro-content {
+            background: #f0f9ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #0284c7;
+        }
+
+        .intro-content h3 {
+            color: #0c4a6e;
+            margin: 1rem 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .intro-content ul {
+            margin-left: 1.5rem;
+            color: #1f2937;
+        }
+
+        .intro-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .deadline {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            margin: 2rem 0;
+            border-radius: 4px;
+            font-weight: 500;
+            color: #92400e;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #1f2937;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input[type="file"] {
+            padding: 0.5rem;
+            border: 2px dashed #d1d5db;
+            border-radius: 6px;
+            background: #f9fafb;
+            cursor: pointer;
+        }
+
+        input[type="file"]:focus {
+            border-color: #3b82f6;
+        }
+
+        .file-info {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: #f9fafb;
+            border-radius: 6px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            margin: 0;
+            font-weight: normal;
+            line-height: 1.5;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.75rem 2rem;
+            border-radius: 6px;
+            background: #10b981;
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+        }
+
+        .helper-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>📝 Legacy Academy Application</h1>
+            <p>Nelson Mandela Children's Fund - Youth Leadership Programme</p>
+        </div>
+
+        {% if message %}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var message = {{ message|tojson }};
+                {% if message_type == 'success' %}
+                    alert('✅ ' + message);
+                {% elif message_type == 'error' %}
+                    alert('❌ ' + message);
+                {% endif %}
+            });
+        </script>
+        {% endif %}
+
+        <!-- Introduction Section -->
+        <div class="section intro-content">
+            <span class="section-number">Section 1 of 8</span>
+            <h2 class="section-title">Welcome to Legacy Academy</h2>
+            
+            <p><strong>Thank you for showing interest in being part of the Nelson Mandela Children's Fund family!</strong></p>
+            
+            <h3>About NMCF & the Programme</h3>
+            <p>The Nelson Mandela Children's Fund (NMCF) was founded in 1995. The Youth Leadership Programme (YLP) empowers young people to develop innovative programmes and drive change in their communities. The Legacy Academy equips you with skills to influence the political, economic and social context of South Africa.</p>
+            
+            <h3>Eligibility Criteria</h3>
+            <ul>
+                <li>Must be in Grade 9-11</li>
+                <li>Must reside in Gauteng</li>
+                <li>Must be South African</li>
+                <li>Must commit to 8 months of attendance</li>
+                <li>Must have leadership experience</li>
+            </ul>
+
+            <div class="deadline">
+                <strong>📅 DEADLINE: 13 June 2026</strong><br>
+                <em>If you have not heard from us 3 weeks after the closing date, please consider your application unsuccessful.</em>
+            </div>
+        </div>
+
+        <!-- Main Form -->
+        <form method="POST" enctype="multipart/form-data">
+
+            <!-- Section 2: Personal Details -->
+            <div class="section">
+                <span class="section-number">Section 2 of 8</span>
+                <h2 class="section-title">👤 Personal Details</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstname">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstname" name="firstname" value="{{ form_data.get('firstname', '') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="surname">Surname <span class="required">*</span></label>
+                        <input type="text" id="surname" name="surname" value="{{ form_data.get('surname', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gender">Gender Identity <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select gender identity</option>
+                            <option value="Male" {% if form_data.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if form_data.get('gender') == 'Female' %}selected{% endif %}>Female</option>
+                            <option value="Non-Binary" {% if form_data.get('gender') == 'Non-Binary' %}selected{% endif %}>Non-Binary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="age">Age <span class="required">*</span></label>
+                        <input type="number" id="age" name="age" min="13" max="25" value="{{ form_data.get('age', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" name="dob" value="{{ form_data.get('dob', '') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cellno">Cell Number <span class="required">*</span></label>
+                        <input type="tel" id="cellno" name="cellno" value="{{ form_data.get('cellno', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" value="{{ form_data.get('email', '') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="area">Area/Region (Gauteng) <span class="required">*</span></label>
+                        <input type="text" id="area" name="area" placeholder="e.g., Soweto - Dobsonville" value="{{ form_data.get('area', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="idcopy">Certified Copy of Birth Certificate/ID <span class="required">*</span></label>
+                    <input type="file" id="idcopy" name="idcopy" accept=".pdf,.jpg,.jpeg,.png,.docx" required>
+                    <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                </div>
+            </div>
+
+            <!-- Section 3: School Details -->
+            <div class="section">
+                <span class="section-number">Section 3 of 8</span>
+                <h2 class="section-title">🎓 School Details</h2>
+
+                <div class="form-group">
+                    <label for="schooltype">Type of Educational Institution <span class="required">*</span></label>
+                    <select id="schooltype" name="schooltype" required>
+                        <option value="">Select type</option>
+                        <option value="Public School" {% if form_data.get('schooltype') == 'Public School' %}selected{% endif %}>Public School</option>
+                        <option value="Private School" {% if form_data.get('schooltype') == 'Private School' %}selected{% endif %}>Private School</option>
+                        <option value="Home School" {% if form_data.get('schooltype') == 'Home School' %}selected{% endif %}>Home School</option>
+                        <option value="Other" {% if form_data.get('schooltype') == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="schoolname">School/Institution Name <span class="required">*</span></label>
+                    <input type="text" id="schoolname" name="schoolname" value="{{ form_data.get('schoolname', '') }}" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="grade">Current Grade <span class="required">*</span></label>
+                        <select id="grade" name="grade" required>
+                            <option value="">Select grade</option>
+                            <option value="9" {% if form_data.get('grade') == '9' %}selected{% endif %}>Grade 9</option>
+                            <option value="10" {% if form_data.get('grade') == '10' %}selected{% endif %}>Grade 10</option>
+                            <option value="11" {% if form_data.get('grade') == '11' %}selected{% endif %}>Grade 11</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="academicrecord">Current Academic Report <span class="required">*</span></label>
+                    <input type="file" id="academicrecord" name="academicrecord" accept=".pdf,.jpg,.jpeg,.png,.docx" required>
+                    <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadershiproles">Current/Previous Leadership Roles <span class="required">*</span></label>
+                    <textarea id="leadershiproles" name="leadershiproles" placeholder="Describe any leadership roles you currently hold or previously held..." required>{{ form_data.get('leadershiproles', '') }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="leadershipqualities">Why You? Leadership Qualities (200 words) <span class="required">*</span></label>
+                    <textarea id="leadershipqualities" name="leadershipqualities" placeholder="Share why you were chosen and what leadership qualities you possess..." required>{{ form_data.get('leadershipqualities', '') }}</textarea>
+                    <div class="helper-text">Approximately 200 words</div>
+                </div>
+            </div>
+
+            <!-- Section 4: Volunteer Experience -->
+            <div class="section">
+                <span class="section-number">Section 4 of 8</span>
+                <h2 class="section-title">🤝 Volunteer Experience</h2>
+
+                <div class="form-group">
+                    <label>Community Work Experience <span class="required">*</span></label>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="communitywork_yes" name="communitywork" value="Yes" {% if form_data.get('communitywork') == 'Yes' %}checked{% endif %}>
+                        <label for="communitywork_yes" class="checkbox-label">Yes, I have been involved in community work</label>
+                    </div>
+                    <div class="checkbox-wrapper">
+                        <input type="checkbox" id="communitywork_no" name="communitywork" value="No" {% if form_data.get('communitywork') == 'No' %}checked{% endif %}>
+                        <label for="communitywork_no" class="checkbox-label">No, I have not been involved</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="volunteeractivities">Describe Your Volunteering Activities <span class="required">*</span></label>
+                    <textarea id="volunteeractivities" name="volunteeractivities" placeholder="Describe your volunteering activities..." required>{{ form_data.get('volunteeractivities', '') }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="volunteerskills">Lessons Learned & Skills Gained (250 words) <span class="required">*</span></label>
+                    <textarea id="volunteerskills" name="volunteerskills" placeholder="Describe lessons learned and skills gained that make you ideal for the Legacy Academy..." required>{{ form_data.get('volunteerskills', '') }}</textarea>
+                    <div class="helper-text">Approximately 250 words</div>
+                </div>
+            </div>
+
+            <!-- Section 5: Video Submission -->
+            <div class="section">
+                <span class="section-number">Section 5 of 8</span>
+                <h2 class="section-title">🎥 Video Submission</h2>
+                <p style="margin-bottom: 1rem; font-style: italic; color: #666;">Maximum 5 minutes. Must include: Introduction, Role Model, Advocacy Issue, Legacy Leader meaning, Why you?</p>
+
+                <div class="form-group">
+                    <label for="vidsub">Video Submission (Max 5 minutes) <span class="required">*</span></label>
+                    <input type="file" id="vidsub" name="vidsub" accept=".mp4,.mov,.avi,.mkv" required>
+                    <div class="file-info">Accepted formats: MP4, MOV, AVI, MKV</div>
+                </div>
+            </div>
+
+            <!-- Section 6: Reference Letter -->
+            <div class="section">
+                <span class="section-number">Section 6 of 8</span>
+                <h2 class="section-title">📄 Reference Letter</h2>
+                <p style="margin-bottom: 1rem;">From a teacher, mentor, or community leader.</p>
+
+                <div class="form-group">
+                    <label for="reflet">Reference Letter <span class="required">*</span></label>
+                    <input type="file" id="reflet" name="reflet" accept=".pdf,.jpg,.jpeg,.png,.docx" required>
+                    <div class="file-info">Accepted formats: PDF, JPG, PNG, DOCX</div>
+                
+                </div>
+            </div>
+
+            <!-- Section 7: Parent/Guardian Consent -->
+            <div class="section">
+                <span class="section-number">Section 7 of 8</span>
+                <h2 class="section-title">👨‍👩‍👧 Parent/Guardian Consent</h2>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gname">Parent/Guardian Name <span class="required">*</span></label>
+                        <input type="text" id="gname" name="gname" value="{{ form_data.get('gname', '') }}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reltoapplicant">Relationship <span class="required">*</span></label>
+                        <select id="reltoapplicant" name="reltoapplicant" required>
+                            <option value="">Select</option>
+                            <option value="Parent" {% if form_data.get('reltoapplicant') == 'Parent' %}selected{% endif %}>Parent</option>
+                            <option value="Legal Guardian" {% if form_data.get('reltoapplicant') == 'Legal Guardian' %}selected{% endif %}>Legal Guardian</option>
+                            <option value="Grandparent" {% if form_data.get('reltoapplicant') == 'Grandparent' %}selected{% endif %}>Grandparent</option>
+                            <option value="Other" {% if form_data.get('reltoapplicant') == 'Other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="gcellno">Cell Number <span class="required">*</span></label>
+                        <input type="tel" id="gcellno" name="gcellno" value="{{ form_data.get('gcellno', '') }}" placeholder="0821234567" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gemail">Email <span class="required">*</span></label>
+                        <input type="email" id="gemail" name="gemail" value="{{ form_data.get('gemail', '') }}" required>
+                    </div>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="consent" name="consent" {% if form_data.get('consent') %}checked{% endif %} required>
+                    <label for="consent" class="checkbox-label">I consent to my child/ward applying for the Legacy Academy <span class="required">*</span></label>
+                </div>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="commitment" name="commitment" {% if form_data.get('commitment') %}checked{% endif %} required>
+                    <label for="commitment" class="checkbox-label">I commit to ensuring my child/ward attends all workshops <span class="required">*</span></label>
+                </div>
+            </div>
+
+            <!-- Section 8: Photography Consent -->
+            <div class="section">
+                <span class="section-number">Section 8 of 8</span>
+                <h2 class="section-title">📸 Photography & Videography Consent</h2>
+                <p style="margin-bottom: 1rem; font-size: 0.9rem;">I grant permission to photograph/video me for Legacy Academy purposes. Email Yls@nmcf.co.za to opt out of specific sessions.</p>
+
+                <div class="checkbox-wrapper">
+                    <input type="checkbox" id="photvidaprov" name="photvidaprov" {% if form_data.get('photvidaprov') %}checked{% endif %} required>
+                    <label for="photvidaprov" class="checkbox-label">I consent to photography and videography <span class="required">*</span></label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">📤 Submit Application</button>
+        </form>
+    </div>
+</body>
+</html>

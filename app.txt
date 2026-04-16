@@ -1,0 +1,84 @@
+import base64
+import requests
+from flask import Flask, request, render_template, redirect, url_for, flash
+
+app = Flask(__name__)
+app.secret_key = "supersecret"
+
+# --- Power Automate Flow Config ---
+FLOW_URL = "https://default174c73529c5c4558b848be140b444e.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/f731d00b2b074e719a7398debfa147b1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=txjBCmeY97w4fQ4Ohfh__hQ_nTQES6vnEcaqseRbX18"  
+# replace with your real Flow HTTP POST URL
+
+
+def encode_file(uploaded_file):
+    """Convert a Werkzeug FileStorage into {name, contentBytes} dict."""
+    if not uploaded_file:
+        return None
+    content = uploaded_file.read()
+    return {
+        "name": uploaded_file.filename,
+        "contentBytes": base64.b64encode(content).decode("utf-8")
+    }
+
+
+def send_to_flow(form_data, acad_file, vidsub_file, reflet_file):
+    """Sends collected data + files to Power Automate Flow"""
+    payload = {
+        "Email": form_data.get("email"),
+        "Name": form_data.get("name"),
+        "Surname": form_data.get("surname"),
+        "Age": int(form_data.get("age", 0)),
+        "CellNo": form_data.get("cellno"),
+        "DOB": form_data.get("dob"),
+        "GName": form_data.get("gname"),
+        "GCellNo": form_data.get("gcellno"),
+        "GEmail": form_data.get("gemail"),
+        "RelToApplicant": form_data.get("reltoapplicant"),
+        "EduBckrnd": form_data.get("edubckrnd"),
+        "Grade": form_data.get("grade"),
+        "AcademicRecord": encode_file(acad_file),
+        "CmunityWrkDesc": form_data.get("cmunitywrkdesc"),
+        "Skills": form_data.get("skills"),
+        "VidSub": encode_file(vidsub_file),
+        "RefLet": encode_file(reflet_file),
+        "Consent": form_data.get("consent") == "on",
+        "Commitment": form_data.get("commitment") == "on",
+        "ComunityWrk": form_data.get("comunitywrk") == "on",
+        "Institute": form_data.get("institute"),
+        "Area": form_data.get("area"),
+        "PhotVidAprov": form_data.get("photvidaprov") == "on"
+    }
+
+    headers = {"Content-Type": "application/json"}
+    response = requests.post(FLOW_URL, headers=headers, json=payload)
+    return response.status_code, response.text
+    print("Request sent to Flow:", FLOW_URL)
+    print("Status:", response.status_code)
+    print("Response:", response.text)
+
+
+@app.route("/", methods=["GET", "POST"])
+def upload_file():
+    if request.method == "POST":
+        acad_file = request.files.get("academicrecord")
+        vidsub_file = request.files.get("vidsub")
+        reflet_file = request.files.get("reflet")
+
+        if not acad_file:
+            flash("❌ Academic Record file is required")
+            return redirect(url_for("upload_file"))
+
+        try:
+            status, resp_text = send_to_flow(request.form, acad_file, vidsub_file, reflet_file)
+            flash(f"📤 Sent to Flow (status {status}) → {resp_text}")
+
+        except Exception as e:
+            flash(f"❌ Error: {str(e)}")
+
+        return redirect(url_for("upload_file"))
+
+    return render_template("upload.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
